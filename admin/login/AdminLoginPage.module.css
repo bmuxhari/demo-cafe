@@ -1,0 +1,85 @@
+/* Same two-part card as the customer login (orders.html): the form on the left, a cafe photo on the right */
+.login-screen {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  padding: var(--page-padding);
+}
+.login-card {
+  width: min(100%, 960px);
+  display: grid; grid-template-columns: 1fr 1fr;
+  border-radius: 28px; overflow: hidden;
+  background: var(--admin-cream-card);
+  border: 1px solid var(--admin-line);
+  box-shadow: 0 30px 60px -40px rgba(30, 50, 34, .55);
+}
+
+.login-form-side { display: grid; gap: var(--space-16); align-content: center; padding: var(--space-32); }
+
+.login-brand { display: flex; align-items: center; gap: var(--space-12); }
+.login-brand-badge { width: 46px; height: 46px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--admin-green); color: #e7efe2; }
+.login-brand-badge img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.login-brand-text { display: grid; line-height: 1.1; }
+.login-brand-text b { font-family: var(--font-heading); font-size: var(--text-section-title-size); font-weight: var(--weight-bold); color: var(--admin-text-dark); }
+.login-brand-text small { font-size: var(--text-small-size); font-weight: var(--weight-bold); letter-spacing: .14em; text-transform: uppercase; color: var(--admin-text-muted); }
+
+.login-title { font-size: var(--text-page-title-size); font-weight: var(--weight-bold); }
+.login-intro { margin-top: var(--space-4); color: var(--admin-text-muted); }
+
+/* Only shown when the Supabase keys are missing from .env */
+.login-setup-note { padding: var(--space-12) var(--space-16); border-radius: 14px; background: var(--admin-orange-pale); color: #6b3c12; font-size: var(--text-body-size); }
+
+/* "Checking your login…" after a reload */
+.login-checking-text { color: var(--admin-text-muted); font-size: var(--text-body-size); font-weight: var(--weight-semibold); }
+
+.login-form { display: grid; gap: var(--space-8); }
+.login-field-label { margin-top: var(--space-8); font-size: var(--text-body-size); font-weight: var(--weight-semibold); color: var(--admin-text-dark); }
+.login-input {
+  width: 100%; height: 50px; padding: 0 var(--space-16);
+  border-radius: 14px; border: 1.5px solid #b4c6b0; background: #fff;
+  font-size: var(--text-body-size); color: var(--admin-text-dark);
+}
+.login-input::placeholder { color: #767b70; }
+.login-input:focus { outline: 3px solid var(--admin-sage-light); outline-offset: 0; border-color: var(--admin-green); }
+.login-input-invalid, .login-input-invalid:focus { border-color: var(--admin-red); }
+
+.login-password-wrap { position: relative; }
+.login-password-wrap .login-input { padding-right: calc(var(--space-32) + var(--space-20)); }
+.login-password-toggle {
+  position: absolute; right: .4rem; top: 50%; translate: 0 -50%;
+  width: 42px; height: 42px; border-radius: 10px;
+  display: grid; place-items: center; color: var(--admin-text-muted);
+  transition: background .2s, color .2s;
+}
+.login-password-toggle svg { width: 20px; height: 20px; }
+.login-password-toggle:hover { background: var(--admin-sage-light); color: var(--admin-text-dark); }
+
+.login-error { color: var(--admin-red); font-size: var(--text-body-size); font-weight: var(--weight-semibold); }
+.login-error:empty { display: none; }
+
+.login-submit-button {
+  margin-top: var(--space-12); height: 52px; border-radius: 14px;
+  background: var(--admin-green); color: #fff; font-weight: var(--weight-bold); font-size: var(--text-body-size);
+  box-shadow: 0 14px 26px -14px rgba(30, 50, 34, .9);
+  transition: background .25s, transform .25s;
+}
+.login-submit-button:hover { background: var(--admin-green-dark); transform: translateY(-2px); }
+.login-submit-button:disabled { opacity: .75; cursor: progress; transform: none; }
+
+.login-help-text { font-size: var(--text-body-size); color: var(--admin-text-muted); text-align: center; }
+/* "Forgot your password?" */
+.login-link-button { padding: 0; border: 0; background: none; font: inherit; font-weight: var(--weight-semibold); color: var(--admin-green); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.login-link-button:disabled { opacity: .6; cursor: progress; }
+.login-password-rules { font-size: var(--text-small-size); color: var(--admin-text-muted); }
+
+.login-photo-side { position: relative; min-height: 560px; background: var(--admin-sage-light); }
+.login-photo-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; }
+.login-photo-side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(24, 38, 27, .45)); }
+
+/* Phone: the form only */
+@media (max-width: 760px) {
+  .login-screen { place-items: start center; }
+  .login-card { grid-template-columns: 1fr; }
+  .login-photo-side { display: none; }
+  .login-screen { padding: var(--space-16); }
+  .login-form-side { padding: var(--space-24); }
+}

@@ -1,0 +1,70 @@
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 80;
+  display: grid; place-items: center; padding: var(--space-24);
+  background: rgba(35, 38, 31, .45);
+  animation: modal-backdrop-appear .18s ease-out;
+}
+@keyframes modal-backdrop-appear { from { opacity: 0; } }
+
+.modal-window {
+  width: min(560px, 100%); max-height: min(88vh, 860px);
+  display: flex; flex-direction: column;
+  border-radius: 24px; background: var(--admin-cream-card);
+  box-shadow: 0 24px 60px rgba(35, 38, 31, .25);
+  animation: modal-window-appear .2s ease-out;
+  outline: none;
+}
+.modal-window-wide { width: min(760px, 100%); }
+@keyframes modal-window-appear { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+.modal-form { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+
+.modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16); padding: var(--space-24) var(--space-24) var(--space-16); border-bottom: 1px solid var(--admin-line); }
+.modal-title { font-size: var(--text-section-title-size); font-weight: var(--weight-bold); }
+.modal-subtitle { margin-top: var(--space-4); font-size: var(--text-body-size); color: var(--admin-text-muted); }
+.modal-close-button { width: 40px; height: 40px; flex: none; border-radius: 50%; display: grid; place-items: center; transition: background .2s; }
+.modal-close-button svg { width: 20px; height: 20px; }
+.modal-close-button:hover { background: var(--admin-sage-light); }
+
+.modal-body { flex: 1; overflow-y: auto; padding: var(--space-20) var(--space-24); display: grid; gap: var(--space-16); align-content: start; }
+.modal-footer { display: flex; justify-content: flex-end; gap: var(--space-8); flex-wrap: wrap; padding: var(--space-16) var(--space-24) var(--space-20); border-top: 1px solid var(--admin-line); }
+
+/* Numbered sections */
+.modal-section { padding: var(--space-16) var(--space-16) var(--space-20); border-radius: 16px; background: var(--admin-warm-white); border: 1px solid var(--admin-line); }
+.modal-section-title { display: flex; align-items: center; gap: var(--space-8); font-size: var(--text-body-size); font-weight: var(--weight-bold); }
+.modal-section-number {
+  width: 26px; height: 26px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--admin-green); color: #fff; font-size: var(--text-small-size); font-weight: var(--weight-bold);
+}
+.modal-section-note { margin-top: var(--space-4); font-size: var(--text-body-size); color: var(--admin-text-muted); }
+.modal-section-fields { display: grid; gap: var(--space-16); margin-top: var(--space-16); }
+
+/* Form fields */
+.form-field { display: grid; gap: var(--space-4); min-width: 0; }
+.form-field-label { font-size: var(--text-body-size); font-weight: var(--weight-semibold); color: var(--admin-text-dark); }
+.form-input {
+  width: 100%; min-height: 46px; padding: var(--space-8) var(--space-16);
+  border-radius: var(--admin-radius-control); border: 1px solid rgba(62, 90, 68, .3);
+  background: #fff; color: var(--admin-text-dark);
+  transition: border-color .2s, box-shadow .2s;
+}
+textarea.form-input { min-height: 84px; resize: vertical; }
+select.form-input { height: 46px; padding-block: 0; }
+.form-input:focus { outline: 0; border-color: var(--admin-green); box-shadow: 0 0 0 3px var(--admin-sage-light); }
+.form-input[aria-invalid="true"] { border-color: var(--admin-red); }
+.form-input:disabled { background: #f1ede3; color: var(--admin-text-muted); }
+.form-field-hint { font-size: var(--text-small-size); color: var(--admin-text-muted); }
+.form-field-error { font-size: var(--text-body-size); font-weight: var(--weight-semibold); color: var(--admin-red); }
+.form-two-columns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); }
+
+/* Phone: the window comes up from the bottom and fills the width */
+@media (max-width: 720px) {
+  .modal-backdrop { place-items: end stretch; padding: 0; }
+  .modal-window, .modal-window-wide { width: 100%; max-height: 92vh; border-radius: 22px 22px 0 0; }
+  .modal-header { padding: var(--space-16); }
+  .modal-body { padding: var(--space-16); }
+  .modal-footer { padding: var(--space-16); }
+  .modal-footer > * { flex: 1; }
+  .modal-section { padding: var(--space-16); }
+  .form-two-columns { grid-template-columns: 1fr; }
+}

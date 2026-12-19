@@ -1,0 +1,17 @@
+/* The location pop-up (ordering-area.js) */
+html:has(.area[open]) { overflow: hidden; } /* also pauses Lenis, the smooth scrolling */
+.area { width: min(420px, 100% - 2rem); max-height: calc(100dvh - 2rem); margin: auto; padding: 1.8rem 1.6rem 1.3rem; border: 0; border-radius: 24px; overflow: auto; overscroll-behavior: contain; background: var(--cream-2); color: var(--text); text-align: center; box-shadow: 0 40px 80px -30px rgba(10, 20, 12, .7); }
+.area:focus { outline: none; }
+.area::backdrop { background: rgba(35, 45, 36, .68); }
+.area__icon { display: grid; place-items: center; width: 60px; height: 60px; margin: 0 auto 1rem; border-radius: 50%; background: var(--sage-3); color: var(--green); }
+.area__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.area__icon--busy { animation: areaBusy 1.4s ease-in-out infinite; }
+.area h2 { font-size: 1.35rem; text-wrap: balance; }
+.area p { margin-top: .6rem; }
+.area ol { display: grid; gap: .5rem; margin-top: .9rem; padding-left: 1.3rem; text-align: left; font-size: .92rem; }
+.area__btns { display: grid; gap: .3rem; margin-top: 1.3rem; }
+.area__later { min-height: 44px; font-weight: 600; color: var(--green); }
+.area__later:hover { text-decoration: underline; }
+.area button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+@keyframes areaBusy { 50% { transform: scale(1.1); background: var(--sage-2); } }
+@media (prefers-reduced-motion: reduce) { .area__icon--busy { animation: none; } }

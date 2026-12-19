@@ -1,0 +1,27 @@
+/* "Loading today's numbers…" or a problem with a Try again button */
+.dashboard-status-message { display: grid; justify-items: center; gap: var(--space-12); padding: var(--space-32) var(--space-16); text-align: center; color: var(--admin-text-muted); }
+/* The connection dropped: the numbers on screen may be old */
+.dashboard-stale-note { margin-bottom: var(--space-16); padding: var(--space-12) var(--space-16); border-radius: 14px; background: var(--admin-orange-pale); color: #6b3c12; font-size: var(--text-body-size); }
+.dashboard-empty-note { padding: var(--space-24) var(--space-8); text-align: center; color: var(--admin-text-muted); font-size: var(--text-body-size); }
+
+.dashboard-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--card-gap); align-items: start; }
+
+.right-now-list { display: grid; gap: var(--space-8); }
+.right-now-list li {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-12);
+  padding: var(--space-12); border-radius: 14px; background: var(--admin-warm-white); border: 1px solid var(--admin-line);
+  color: var(--admin-text-dark);
+}
+.right-now-list svg { width: 20px; height: 20px; color: var(--admin-orange-dark); }
+.right-now-list b { font-family: var(--font-heading); font-size: var(--text-section-title-size); font-variant-numeric: tabular-nums; }
+.right-now-row-urgent { background: #fdf0e3 !important; border-color: #f0b68c !important; }
+.right-now-link {
+  display: inline-flex; align-items: center; gap: var(--space-8); margin-top: var(--space-16);
+  font-weight: var(--weight-bold); color: var(--admin-green);
+}
+.right-now-link svg { width: 18px; height: 18px; transition: transform .2s; }
+.right-now-link:hover svg { transform: translateX(3px); }
+
+@media (max-width: 1100px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}

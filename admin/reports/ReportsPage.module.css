@@ -1,0 +1,30 @@
+.report-show-all { display: flex; justify-content: center; margin-top: var(--space-16); }
+.report-search-note { font-size: var(--text-body-size); font-weight: var(--weight-semibold); color: var(--admin-green); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) { .report-search-note { grid-column: 1 / -1; } }
+.report-chart-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--card-gap); margin: var(--card-gap) 0; align-items: start; }
+
+/* "Loading sales…" or a problem with a Try again button */
+.reports-status-message { display: grid; justify-items: center; gap: var(--space-12); padding: var(--space-32) var(--space-16); text-align: center; color: var(--admin-text-muted); }
+/* The connection dropped: what's on screen may be old */
+.reports-stale-note { margin-bottom: var(--space-16); padding: var(--space-12) var(--space-16); border-radius: 14px; background: var(--admin-orange-pale); color: #6b3c12; font-size: var(--text-body-size); }
+
+/* Top customers */
+.customer-cell { display: grid; }
+.customer-cell small { font-size: var(--text-small-size); color: var(--admin-text-muted); font-variant-numeric: tabular-nums; }
+.refunds-summary { display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: var(--space-24); align-items: start; }
+.refunds-total { display: grid; gap: var(--space-4); }
+.refunds-total b { font-family: var(--font-heading); font-size: var(--text-card-number-size); color: var(--admin-text-dark); font-variant-numeric: tabular-nums; }
+.refunds-total span, .refunds-none { color: var(--admin-text-muted); font-size: var(--text-body-size); }
+@media (max-width: 720px) { .refunds-summary { grid-template-columns: 1fr; gap: var(--space-12); } }
+
+/* new dates are loading: the old numbers fade until the new ones arrive */
+.reports-loading { opacity: .45; pointer-events: none; transition: opacity .2s; }
+
+@media (max-width: 1100px) { .report-chart-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .customer-cell { gap: var(--space-4); } }
+
+/* Download reports window: one date, between dates or a month, then how many orders that is */
+.download-report { display: grid; gap: var(--space-16); min-width: 0; }
+.download-report-month { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
+.download-report-summary { display: grid; gap: var(--space-4); padding: var(--space-12) var(--space-16); border-radius: 14px; background: var(--admin-sage-light); color: var(--admin-text-dark); overflow-wrap: anywhere; }
+.download-report-summary span { color: var(--admin-text-muted); font-size: var(--text-body-size); }

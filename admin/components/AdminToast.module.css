@@ -1,0 +1,12 @@
+.toast-area { position: fixed; left: 50%; bottom: 1.5rem; z-index: 100; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 2rem); pointer-events: none; }
+.toast-message {
+  display: flex; align-items: center; gap: var(--space-8);
+  padding: var(--space-12) var(--space-20); border-radius: 99px;
+  background: var(--admin-text-dark); color: #fff; font-size: var(--text-body-size); font-weight: var(--weight-semibold);
+  box-shadow: 0 12px 30px rgba(35, 38, 31, .25);
+  animation: toast-appear .22s ease-out;
+}
+.toast-message svg { width: 18px; height: 18px; flex: none; color: #a9d3b4; }
+.toast-message-error { background: var(--admin-red); }
+.toast-message-error svg { color: #fff; }
+@keyframes toast-appear { from { opacity: 0; transform: translateY(8px); } }

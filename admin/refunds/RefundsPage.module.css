@@ -1,0 +1,12 @@
+.problem-cell { display: grid; gap: var(--space-4); max-width: 340px; }
+.problem-cell small { font-size: var(--text-body-size); color: var(--admin-text-muted); }
+.order-cell { display: grid; }
+.order-cell small { font-size: var(--text-small-size); color: var(--admin-text-muted); }
+.who-note { font-size: var(--text-small-size) !important; }
+.refunds-status-message { display: grid; justify-items: start; gap: var(--space-12); padding: var(--space-24); color: var(--admin-text-muted); }
+.owner-only-note { padding: var(--space-12) var(--space-16); border-radius: 12px; background: #fbe0c9; color: #6b3c12; font-size: var(--text-body-size); }
+
+@media (max-width: 720px) {
+  .problem-cell { max-width: none; }
+  .order-cell { justify-items: end; }
+}

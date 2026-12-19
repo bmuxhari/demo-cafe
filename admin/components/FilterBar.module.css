@@ -1,0 +1,13 @@
+.filter-bar { display: flex; align-items: center; gap: var(--space-8); flex-wrap: wrap; margin-bottom: var(--space-16); }
+.filter-bar-note { margin-left: auto; font-size: var(--text-body-size); color: var(--admin-text-muted); font-variant-numeric: tabular-nums; }
+.filter-bar-note b { color: var(--admin-text-dark); }
+/* the two arrows sit inside the dropdown, before its text */
+.sort-select { position: relative; display: block; flex: none; }
+.sort-select svg { position: absolute; left: var(--space-12); top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--admin-green); pointer-events: none; z-index: 1; }
+.sort-select select { padding-left: calc(var(--space-32) + var(--space-4)); }
+
+@media (max-width: 720px) {
+  .filter-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-bar-clear { width: 100%; justify-content: center; }
+  .filter-bar-note { grid-column: 1 / -1; margin-left: 0; }
+}

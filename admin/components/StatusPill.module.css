@@ -1,0 +1,11 @@
+.status-pill {
+  display: inline-flex; align-items: center; flex: none;
+  padding: var(--space-4) var(--space-12); border-radius: 99px;
+  font-size: var(--text-small-size); font-weight: var(--weight-bold); white-space: nowrap;
+}
+.status-pill-green { background: var(--admin-green); color: #fff; }
+.status-pill-sage { background: var(--admin-sage-light); color: var(--admin-green); }
+.status-pill-orange { background: #fbe0c9; color: #8a3d0f; }
+.status-pill-red { background: #f6d6cd; color: var(--admin-red); }
+.status-pill-grey { background: #ebe7dc; color: var(--admin-text-muted); }
+.sample-data-badge { font-family: var(--font-body); padding: var(--space-4) var(--space-12); border-radius: 99px; background: var(--admin-orange-pale); color: #6b3c12; font-size: var(--text-small-size); font-weight: var(--weight-bold); letter-spacing: 0; }

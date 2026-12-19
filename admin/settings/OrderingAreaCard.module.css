@@ -1,0 +1,6 @@
+.area-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.area-place, .area-distance { display: grid; gap: var(--space-12); align-content: start; min-width: 0; }
+.area-place-tools { display: flex; align-items: center; gap: var(--space-12) var(--space-16); flex-wrap: wrap; }
+.area-map-link { font-size: var(--text-small-size); font-weight: var(--weight-semibold); color: var(--admin-green); text-decoration: underline; }
+.area-save-row { display: flex; justify-content: flex-end; margin-top: var(--space-16); }
+@media (max-width: 720px) { .area-save-row > * { flex: 1; } }

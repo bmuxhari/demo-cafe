@@ -1,0 +1,26 @@
+/* The "Before you order" notice (site-notice.js), in the colours of the Today's special pop-up */
+html:has(.notice[open]) { overflow: hidden; } /* also pauses Lenis, the smooth scrolling */
+.notice { width: min(560px, 100% - 2rem); max-width: none; max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 26px; overflow: auto; overscroll-behavior: contain; background: #fbf6ec; color: var(--ink); box-shadow: 0 40px 80px -30px rgba(10, 20, 12, .7); animation: noticeIn .45s var(--ease); }
+.notice:focus { outline: none; }
+.notice::backdrop { background: rgba(35, 45, 36, .68); }
+.notice__card { display: grid; gap: 1.15rem; padding: 1.9rem 1.9rem 1.7rem; }
+.notice svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.notice__head { display: flex; align-items: center; gap: .8rem; }
+.notice__badge { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(#3e5a44, #2c4533); color: #fbf6ec; }
+.notice h2 { font-size: clamp(1.45rem, 3.4vw, 1.85rem); font-weight: 700; line-height: 1.15; color: var(--ink); }
+.notice__list { display: grid; gap: .7rem; margin: 0; padding: 0; list-style: none; counter-reset: notice; }
+.notice__list li { position: relative; padding-left: 2.35rem; font-size: 1rem; line-height: 1.45; color: #3b3f37; counter-increment: notice; }
+.notice__list li::before { content: counter(notice); position: absolute; left: 0; top: -.05rem; width: 1.65rem; height: 1.65rem; display: grid; place-items: center; border-radius: 50%; background: #e4ebdf; color: var(--green); font-size: .85rem; font-weight: 800; }
+.notice__important { display: flex; align-items: flex-start; gap: .75rem; padding: .95rem 1rem; border-radius: 16px; background: #fdeadb; border: 1.5px solid #f2b48a; color: #8a3a12; }
+.notice__important svg { margin-top: .1rem; color: var(--orange); }
+.notice__important p { font-size: .95rem; line-height: 1.45; }
+.notice__important b { display: block; margin-bottom: .15rem; color: #a1471a; font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.notice__ok { justify-self: stretch; padding: 1rem 1.5rem; font-size: 1.05rem; }
+.notice__ok:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+@keyframes noticeIn { from { opacity: 0; transform: translateY(22px) scale(.98); } }
+@media (max-width: 480px) {
+  .notice { border-radius: 22px; }
+  .notice__card { gap: 1rem; padding: 1.4rem 1.2rem 1.2rem; }
+  .notice__list li { font-size: .95rem; }
+}
+@media (prefers-reduced-motion: reduce) { .notice { animation: none; } }

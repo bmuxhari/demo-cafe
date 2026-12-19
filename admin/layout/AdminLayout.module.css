@@ -1,0 +1,69 @@
+.admin-layout { display: flex; min-height: 100vh; }
+.admin-main-area { flex: 1; min-width: 0; }
+.admin-page { width: 100%; max-width: 1480px; padding: var(--page-padding) var(--page-padding) var(--space-32); }
+
+/* Title row: page name on the left; search, bell and the page's main button on the right */
+.page-header { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-16) var(--space-24); flex-wrap: wrap; margin-bottom: var(--title-to-content); }
+.page-header-text { min-width: 0; }
+.page-title { font-size: var(--text-page-title-size); font-weight: var(--weight-bold); }
+.page-subtitle { margin-top: var(--space-4); font-size: var(--text-page-subtitle-size); font-weight: var(--weight-regular); color: var(--admin-text-muted); }
+/* search, bell and the page's buttons stay on the right, also when they wrap onto a second line */
+.page-header-tools { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-8); margin-left: auto; }
+.page-header-actions { display: flex; align-items: center; gap: var(--space-8); }
+.page-header-actions:empty { display: none; }
+
+.header-search-box {
+  display: flex; align-items: center; gap: var(--space-8);
+  width: clamp(220px, 26vw, 360px); height: 46px; padding: 0 var(--space-16);
+  border-radius: 99px; border: 1px solid var(--admin-line); background: var(--admin-cream-card);
+  color: var(--admin-text-muted); cursor: text;
+  transition: border-color .2s, box-shadow .2s;
+}
+.header-search-box svg { width: 18px; height: 18px; flex: none; }
+.header-search-box input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--admin-text-dark); }
+.header-search-box input::placeholder { color: var(--admin-text-muted); }
+.header-search-box:focus-within { border-color: var(--admin-green); box-shadow: 0 0 0 3px var(--admin-sage-light); }
+
+.round-icon-button {
+  width: 46px; height: 46px; flex: none; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--admin-line); background: var(--admin-cream-card); color: var(--admin-text-dark);
+  transition: background .2s;
+}
+.round-icon-button svg { width: 20px; height: 20px; }
+.round-icon-button:hover { background: var(--admin-sage-light); }
+.round-icon-button:disabled { opacity: .6; cursor: default; }
+/* the number of new orders on the bell, like the one on "Live orders" in the sidebar */
+.bell-button { position: relative; }
+.bell-badge {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 99px;
+  display: grid; place-items: center; background: var(--admin-red); color: #fff; box-shadow: 0 0 0 2px var(--admin-cream-page);
+  font-size: 11px; font-weight: var(--weight-bold); line-height: 1;
+}
+
+/* Phone: a top bar with the menu button; the title row stacks */
+.phone-top-bar { display: none; }
+.phone-menu-backdrop { display: none; }
+
+@media (max-width: 720px) {
+  .phone-top-bar {
+    position: sticky; top: 0; z-index: 40;
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-12);
+    padding: var(--space-8) var(--space-16);
+    background: rgba(247, 240, 226, .92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--admin-line);
+  }
+  .phone-top-bar .round-icon-button { width: 42px; height: 42px; }
+  .phone-top-bar-brand { display: flex; font-family: var(--font-heading); align-items: center; gap: var(--space-8); font-weight: var(--weight-bold); font-size: var(--text-section-title-size); color: var(--admin-text-dark); }
+  .phone-top-bar-badge { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--admin-green); color: #e7efe2; }
+  .phone-top-bar-badge img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+  .phone-menu-backdrop { display: block; position: fixed; inset: 0; z-index: 50; background: rgba(35, 38, 31, .4); }
+
+  .admin-page { padding-inline: var(--space-16); }
+  .page-header { flex-direction: column; align-items: stretch; }
+  .page-header-tools { flex-wrap: wrap; margin-left: 0; } /* full width on a phone */
+  .header-search-box { flex: 1; width: auto; }
+  .header-bell-button { display: none; }
+  .page-header-actions { flex: 1 1 100%; }
+  .page-header-actions > * { flex: 1; }
+}

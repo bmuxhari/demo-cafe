@@ -1,0 +1,45 @@
+.data-table-scroll-area { overflow-x: auto; margin-inline: calc(-1 * var(--space-4)); padding-inline: var(--space-4); }
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--text-body-size); }
+.data-table th {
+  padding: var(--space-12); text-align: left; white-space: nowrap;
+  font-size: var(--text-small-size); font-weight: var(--weight-bold); letter-spacing: .06em; text-transform: uppercase; color: var(--admin-text-muted);
+  border-bottom: 1px solid var(--admin-line);
+}
+.data-table td { padding: var(--space-12); vertical-align: middle; color: var(--admin-text-dark); border-bottom: 1px solid var(--admin-line); white-space: nowrap; }
+.data-table td.data-table-main-cell { white-space: normal; }
+.data-table th.data-table-cell-wrap, .data-table td.data-table-cell-wrap { white-space: normal; overflow-wrap: break-word; }
+.data-table tbody tr { transition: background .15s; }
+.data-table tbody tr:hover { background: var(--admin-warm-white); }
+.data-table tbody tr:last-child td { border-bottom: 0; }
+/* every column but the main one: the name over the middle of the values, the values centred */
+.data-table-cell-center { text-align: center !important; font-variant-numeric: tabular-nums; }
+.data-table td.data-table-cell-center > * { margin-inline: auto; }.data-table-actions-cell { width: 1%; text-align: right; }
+.data-table-row-highlighted { background: #fdf0e3; }
+.data-table-row-highlighted:hover { background: #fbe8d6 !important; }
+.data-table-empty-message { padding: var(--space-32) var(--space-16); text-align: center; color: var(--admin-text-muted); }
+
+/* Tablet: a little less space between columns */
+@media (max-width: 1100px) {
+  .data-table th, .data-table td { padding-inline: var(--space-8); }
+}
+
+@media (min-width: 721px) and (max-width: 900px) {
+  .data-table-cell-small-tablet-hidden { display: none; }
+}
+
+/* Phone: each row is a card; the column name sits on the left of each value */
+@media (max-width: 720px) {
+  .data-table-scroll-area { overflow: visible; margin: 0; padding: 0; }
+  .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+  .data-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .data-table tbody { display: grid; gap: var(--space-12); }
+  .data-table tbody tr { position: relative; padding: var(--space-12) var(--space-16); border: 1px solid var(--admin-line); border-radius: 14px; background: var(--admin-warm-white); }
+  .data-table td { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); padding: var(--space-4) 0; border: 0; text-align: right; white-space: normal; }
+  .data-table td::before { content: attr(data-label); flex: none; font-size: var(--text-small-size); font-weight: var(--weight-semibold); color: var(--admin-text-muted); text-align: left; }
+  .data-table-cell-center { text-align: right !important; }
+  .data-table td.data-table-cell-center > * { margin-inline: 0; }
+  .data-table .data-table-main-cell { display: block; padding: 0 calc(var(--space-32) + var(--space-8)) var(--space-8) 0; margin-bottom: var(--space-4); border-bottom: 1px dashed var(--admin-line); text-align: left; font-size: var(--text-body-size); }
+  .data-table .data-table-main-cell::before { display: none; }
+  .data-table .data-table-actions-cell { position: absolute; top: .55rem; right: .55rem; width: auto; padding: 0; }
+  .data-table .data-table-actions-cell::before { display: none; }
+}

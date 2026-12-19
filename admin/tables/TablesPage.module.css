@@ -1,0 +1,39 @@
+.empty-tables-message { padding: var(--space-32) var(--space-16); text-align: center; color: var(--admin-text-muted); }
+.section-gap { height: var(--card-gap); }
+
+/* "Loading tables…" or a problem with a Try again button */
+.tables-status-message { display: grid; justify-items: center; gap: var(--space-12); padding: var(--space-32) var(--space-16); text-align: center; color: var(--admin-text-muted); }
+/* The connection dropped: what's on screen may be old */
+.tables-stale-note { margin-bottom: var(--space-16); padding: var(--space-12) var(--space-16); border-radius: 14px; background: var(--admin-orange-pale); color: #6b3c12; font-size: var(--text-body-size); }
+
+/* One small card per table: its number, free or in use, and the customer. One in use opens its bills */
+.table-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: var(--space-16); }
+.table-card {
+  display: grid; gap: var(--space-8); justify-items: start; align-content: start; min-width: 0;
+  padding: var(--space-16); border-radius: 18px; text-align: left;
+  background: var(--admin-warm-white); border: 1px solid var(--admin-line);
+  border-top: 4px solid #d5d1c6;
+  transition: box-shadow .2s, transform .2s;
+}
+.table-card-in-use { border-top-color: var(--admin-orange); cursor: pointer; }
+.table-card-in-use:hover { box-shadow: 0 8px 20px rgba(35, 38, 31, .12); transform: translateY(-2px); }
+.table-card-free { cursor: default; }
+.table-card-number { font-family: var(--font-heading); font-size: var(--text-section-title-size); font-weight: var(--weight-bold); color: var(--admin-text-dark); }
+.table-card-guests { max-width: 100%; overflow-wrap: anywhere; font-size: var(--text-body-size); font-weight: var(--weight-semibold); color: var(--admin-text-dark); }
+.table-card-people { font-size: var(--text-small-size, 13px); color: var(--admin-text-muted, #6b6f66); }
+
+/* the buttons in the QR, Download, Link and Remove columns of the ordering links; they follow the column's alignment */
+.link-actions { display: inline-flex; gap: var(--space-8); flex-wrap: nowrap; vertical-align: middle; }
+.link-actions > .link-action-remove { color: var(--admin-red); }
+.link-actions > .link-action-remove:hover:not(:disabled) { border-color: var(--admin-red); }
+@media (max-width: 1100px) {
+  .link-action-label { display: none; } /* icons only: the name shows on hover */
+  .link-actions > button { padding-inline: var(--space-8); }
+}
+.clear-table-warning { padding: var(--space-12) var(--space-16); border-radius: 12px; background: #fbe0c9; color: #6b3c12; }
+
+@media (max-width: 720px) {
+  .table-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
+  .table-card { padding: var(--space-12); }
+}
+@media (prefers-reduced-motion: reduce) { .table-card { transition: none; } .table-card-in-use:hover { transform: none; } }

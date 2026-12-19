@@ -1,0 +1,4 @@
+/* the reason box: a few lines, grows with the window */
+.cancel-reason-input { min-height: 88px; resize: vertical; font: inherit; line-height: 1.45; }
+/* what cancelling does, in plain words */
+.cancel-effects { display: grid; gap: var(--space-4); margin-top: var(--space-16); padding-left: var(--space-20); list-style: disc; font-size: var(--text-body-size); color: var(--admin-text-muted); }

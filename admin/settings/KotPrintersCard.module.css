@@ -1,0 +1,19 @@
+.helper-warning { display: flex; align-items: flex-start; gap: var(--space-8); margin-bottom: var(--space-16); padding: var(--space-12) var(--space-16); border-radius: 14px; background: var(--admin-orange-pale); color: #6b3c12; font-size: var(--text-body-size); }
+.helper-warning svg { width: 20px; height: 20px; flex: none; }
+.helper-warning code { white-space: nowrap; font-weight: var(--weight-semibold); }
+.printer-name { display: grid; min-width: 0; }
+.printer-name small { font-size: var(--text-body-size); color: var(--admin-text-muted); }
+.printer-name small.printer-problem { max-width: 44ch; color: var(--admin-red); }
+.add-row { display: flex; justify-content: flex-end; margin-top: var(--space-16); }
+@media (max-width: 720px) { .add-row > * { flex: 1; } }
+/* the print key for the café computer (048_print-helper-key.sql) */
+.print-key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12); margin-top: var(--space-16); padding: var(--space-12) var(--space-16); border: 1px solid var(--admin-line); border-radius: 14px; font-size: var(--text-body-size); }
+.print-key > svg { width: 20px; height: 20px; flex: none; align-self: flex-start; margin-top: 2px; color: var(--admin-text-muted); }
+.print-key-text { display: grid; gap: 2px; flex: 1 1 200px; min-width: 0; }
+.print-key-text small { color: var(--admin-text-muted); font-size: var(--text-body-size); }
+.print-key-actions { display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.print-key-value { width: 100%; font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; }
+.print-key-steps { margin: var(--space-16) 0 0; padding-left: 1.3rem; display: grid; gap: var(--space-8); }
+.print-key-steps code { font-weight: var(--weight-semibold); }
+.print-key-warning { margin-top: var(--space-12); color: #6b3c12; }
+@media (max-width: 720px) { .print-key-actions { width: 100%; } .print-key-actions > * { flex: 1; } }

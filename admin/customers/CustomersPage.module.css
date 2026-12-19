@@ -1,0 +1,33 @@
+/* "Loading customers…", a problem with a Try again button, or "only for the owner and managers" */
+.customers-status-message { display: grid; justify-items: center; gap: var(--space-12); padding: var(--space-32) var(--space-16); text-align: center; color: var(--admin-text-muted); }
+.customer-orders-note { padding: var(--space-16) 0; color: var(--admin-text-muted); font-size: var(--text-body-size); }
+
+.customer-cell { display: grid; }
+.customer-cell small { font-size: var(--text-body-size); color: var(--admin-text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.stars-cell { display: inline-grid; justify-items: center; gap: var(--space-4); }
+
+.star-row { display: inline-flex; gap: var(--space-4); }
+.star-row svg { width: 17px; height: 17px; }
+.star-earned { fill: var(--admin-orange); color: var(--admin-orange-dark); }
+.star-empty { color: #c9c4b6; }
+
+/* Customer window */
+.customer-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-12); }
+.customer-facts div { padding: var(--space-12); border-radius: 14px; background: var(--admin-warm-white); border: 1px solid var(--admin-line); }
+.customer-facts dt { font-size: var(--text-small-size); color: var(--admin-text-muted); }
+.customer-facts dd { font-family: var(--font-heading); font-size: var(--text-section-title-size); font-weight: var(--weight-bold); color: var(--admin-text-dark); font-variant-numeric: tabular-nums; }
+.customer-orders-title { font-size: var(--text-body-size); font-weight: var(--weight-bold); }
+.customer-order-list { display: grid; }
+.customer-order-list li { display: flex; justify-content: space-between; gap: var(--space-16); padding: var(--space-12) 0; border-bottom: 1px solid var(--admin-line); }
+.customer-order-list li:last-child { border-bottom: 0; }
+.customer-order-main { display: grid; font-size: var(--text-body-size); color: var(--admin-text-dark); min-width: 0; }
+.customer-order-main small { font-size: var(--text-body-size); color: var(--admin-text-muted); }
+.customer-order-total { display: grid; justify-items: end; align-content: start; flex: none; font-weight: var(--weight-bold); color: var(--admin-text-dark); font-variant-numeric: tabular-nums; }
+.customer-order-total small { font-size: var(--text-small-size); font-weight: var(--weight-semibold); color: var(--admin-orange-dark); }
+
+@media (max-width: 720px) {
+  .customer-cell { gap: var(--space-4); }
+  .stars-cell { justify-items: end; }
+  .customer-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.star-row small { min-width: 2.2rem; font-size: var(--text-small-size); font-weight: var(--weight-bold); color: var(--admin-text-muted); }

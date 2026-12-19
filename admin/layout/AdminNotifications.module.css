@@ -1,0 +1,55 @@
+/* The box under the bell (AdminNotifications.tsx) */
+.notifications-panel {
+  position: absolute; top: var(--panel-top); right: var(--panel-right); z-index: 45;
+  display: flex; flex-direction: column;
+  width: min(390px, calc(100vw - var(--space-16))); max-height: min(620px, calc(100vh - 110px)); overflow: hidden;
+  border-radius: 20px; border: 1px solid var(--admin-line); background: var(--admin-cream-card);
+  box-shadow: 0 18px 44px rgba(35, 38, 31, .2);
+}
+.notifications-panel:focus, .notifications-panel:focus-visible { outline: none; }
+
+.notifications-header { display: flex; align-items: center; gap: var(--space-8); flex: none; min-height: 56px; padding: var(--space-8) var(--space-12) var(--space-8) var(--space-16); border-bottom: 1px solid var(--admin-line); }
+.notifications-header h2 { font-size: var(--text-section-title-size); font-weight: var(--weight-bold); }
+.notifications-count { min-width: 24px; height: 24px; padding: 0 var(--space-8); border-radius: 99px; display: grid; place-items: center; background: var(--admin-red); color: #fff; font-size: var(--text-small-size); font-weight: var(--weight-bold); }
+.mark-all-button, .panel-close-button { min-height: 40px; padding: 0 var(--space-12); border: 0; border-radius: 99px; background: none; color: var(--admin-green); font-size: var(--text-body-size); font-weight: var(--weight-semibold); cursor: pointer; transition: background .2s; }
+.mark-all-button { margin-left: auto; }
+.mark-all-button:hover, .panel-close-button:hover { background: var(--admin-sage-light); }
+.panel-close-button { display: none; } /* phone only: on a computer a click outside closes it */
+
+.notifications-empty { display: grid; justify-items: center; gap: var(--space-8); padding: var(--space-32) var(--space-20); text-align: center; color: var(--admin-text-muted); font-size: var(--text-body-size); }
+.notifications-empty svg { width: 28px; height: 28px; }
+
+.notification-list { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; list-style: none; }
+/* up and down scrolls the list; sideways is the swipe. Behind a swiped one, a soft green shows it is being cleared */
+.notification-row { touch-action: pan-y; border-bottom: 1px solid var(--admin-line); overflow: hidden; }
+.notification-row-swiped { background: var(--admin-sage-light); }
+.notification-card { display: flex; align-items: flex-start; background: var(--admin-warm-white); }
+.notification-card-settling { transition: transform .18s ease-out, opacity .18s ease-out; }
+.notification-open-button { flex: 1; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); padding: var(--space-12) 0 var(--space-12) var(--space-16); border: 0; background: none; text-align: left; color: var(--admin-text-body); font-size: var(--text-body-size); cursor: pointer; }
+.notification-card:hover { background: var(--admin-cream-card); }
+.notification-open-button:focus-visible { outline-offset: -3px; }
+.notification-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-8); }
+.notification-top b { color: var(--admin-text-dark); font-weight: var(--weight-bold); }
+.notification-top time { flex: none; color: var(--admin-text-muted); font-size: var(--text-small-size); }
+.notification-items { display: flex; gap: var(--space-4); white-space: nowrap; }
+.notification-items > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.notification-more-items { flex: none; color: var(--admin-text-muted); } /* never cut off, however long the names are */
+.notification-who { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--admin-text-muted); font-size: var(--text-small-size); }
+.notification-who b { color: var(--admin-text-dark); }
+.notification-clear-button { flex: none; width: 44px; height: 44px; margin: var(--space-4); display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--admin-text-muted); cursor: pointer; transition: background .2s, color .2s; }
+.notification-clear-button svg { width: 18px; height: 18px; }
+.notification-clear-button:hover { background: var(--admin-sage-light); color: var(--admin-text-dark); }
+.notification-more { padding: var(--space-12) var(--space-16); text-align: center; color: var(--admin-text-muted); font-size: var(--text-small-size); }
+
+.notifications-footer { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-12) var(--space-16); border-top: 1px solid var(--admin-line); }
+.notifications-footer b, .notifications-footer small { display: block; }
+.notifications-footer b { font-size: var(--text-body-size); font-weight: var(--weight-semibold); color: var(--admin-text-dark); }
+.notifications-footer small { font-size: var(--text-small-size); color: var(--admin-text-muted); }
+
+/* Phone: the full width, just under the top bar */
+@media (max-width: 720px) {
+  .notifications-panel { position: fixed; top: 59px; right: 0; left: 0; width: auto; max-height: calc(100vh - 59px); max-height: calc(100dvh - 59px); border-radius: 0 0 20px 20px; border-width: 0 0 1px; }
+  .panel-close-button { display: block; }
+  .notifications-header h2 + .panel-close-button { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .notification-card-settling { transition: none; } }

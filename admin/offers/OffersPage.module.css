@@ -1,0 +1,68 @@
+/* "Loading offers…" or a problem with a Try again button */
+.offers-status-message { display: grid; justify-items: center; gap: var(--space-12); padding: var(--space-32) var(--space-16); text-align: center; color: var(--admin-text-muted); }
+/* For staff who can look but not change */
+.offers-read-only-note { margin-bottom: var(--space-16); padding: var(--space-12) var(--space-16); border-radius: 14px; background: var(--admin-sage-light); color: var(--admin-text-dark); font-size: var(--text-body-size); }
+
+.offer-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--card-gap); margin-top: var(--card-gap); align-items: start; }
+
+.offer-fact-list { display: grid; gap: var(--space-8); }
+.offer-fact-list div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-16);
+  padding: var(--space-12) var(--space-16); border-radius: 14px; background: var(--admin-warm-white); border: 1px solid var(--admin-line);
+}
+.offer-fact-list dt { font-size: var(--text-body-size); color: var(--admin-text-body); }
+.offer-fact-list dd { font-weight: var(--weight-bold); color: var(--admin-text-dark); text-align: right; font-variant-numeric: tabular-nums; }
+.offer-rule-note { margin-top: var(--space-12); font-size: var(--text-body-size); color: var(--admin-text-muted); }
+
+.prize-chip-list { display: flex; flex-wrap: wrap; gap: var(--space-8); margin-top: var(--space-16); }
+.prize-chip-list li {
+  display: inline-flex; align-items: center; gap: var(--space-4);
+  padding: var(--space-4) var(--space-8) var(--space-4) var(--space-12); border-radius: 99px;
+  background: var(--admin-sage-light); color: var(--admin-green); font-size: var(--text-body-size); font-weight: var(--weight-semibold);
+}
+.prize-chip-list li svg { width: 15px; height: 15px; }
+.prize-chip-list li:has(> svg:first-child) { padding-left: var(--space-8); padding-right: var(--space-12); }
+.prize-out-of-stock-label { padding: 0 var(--space-8); border-radius: 99px; background: var(--admin-orange-pale); color: #6b3c12; font-size: var(--text-small-size); }
+.prize-always-label { padding: 0 var(--space-8); border-radius: 99px; background: var(--admin-green-pale, #e3ecdf); color: var(--admin-green, #2f4a35); font-size: var(--text-small-size); font-weight: var(--weight-semibold, 600); white-space: nowrap; }
+.prize-remove-button { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--admin-green); transition: background .2s; }
+.prize-remove-button:hover { background: rgba(62, 90, 68, .15); }
+.prize-remove-button svg { width: 14px !important; height: 14px !important; }
+.prize-add-row { display: flex; align-items: flex-start; gap: var(--space-8); }
+.prize-add-row > :first-child { flex: 1; }
+.prize-add-row > button { margin-top: var(--space-24); }
+
+/* "Add a treat": the search box and its list of menu products. The list pushes the popup's content down (it isn't
+   laid over it), so the popup's scrolling never cuts it off. */
+.treat-picker { position: relative; min-width: 0; }
+.treat-picker-input { padding-right: calc(var(--space-32) + var(--space-8)); text-overflow: ellipsis; }
+.treat-picker-arrow { position: absolute; top: 14px; right: var(--space-16); width: 18px; height: 18px; color: var(--admin-text-muted); pointer-events: none; }
+.treat-picker-list {
+  max-height: 260px; margin-top: var(--space-4); padding: var(--space-4); overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--admin-line); border-radius: 14px; background: #fff;
+}
+.treat-picker-option {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-12);
+  min-height: 44px; padding: var(--space-8) var(--space-12); border-radius: 10px; cursor: pointer;
+  font-size: var(--text-body-size); color: var(--admin-text-dark);
+}
+.treat-picker-option small { flex: none; max-width: 45%; text-align: right; font-size: var(--text-small-size); color: var(--admin-text-muted); }
+.treat-picker-option:hover, .treat-picker-option-active { background: var(--admin-sage-light); }
+.treat-picker-option[aria-disabled="true"] { background: none; color: var(--admin-text-muted); cursor: not-allowed; }
+.treat-picker-empty { padding: var(--space-12); font-size: var(--text-body-size); color: var(--admin-text-muted); }
+
+@media (max-width: 1100px) { .offer-card-grid { grid-template-columns: 1fr; } }
+.prize-week-note { margin-top: var(--space-16); color: var(--admin-text-muted); font-size: var(--text-body-size); }
+.prize-chip-list li.prize-chip--this-week { background: var(--admin-green); color: #fff; }
+
+/* Rewards (040_rewards.sql) */
+.offer-section-gap { margin-top: var(--card-gap); }
+.reward-name-cell, .reward-prize-chip > span { display: grid; gap: 2px; }
+.reward-name-cell { min-width: 7.5rem; }
+.reward-name-cell b { white-space: nowrap; }
+.reward-name-cell small, .reward-prize-chip small:not(.prize-out-of-stock-label) { font-size: var(--text-small-size); color: var(--admin-text-muted); font-weight: normal; }
+.reward-gives-cell { display: block; min-width: 10rem; max-width: 28rem; text-align: left; }
+@media (max-width: 720px) { .reward-gives-cell { min-width: 0; text-align: right; } }
+.reward-prize-chip { align-items: center; }
+.reward-error { margin-top: var(--space-8); color: #a3361b; font-size: var(--text-body-size); }
+.reward-add-box { display: grid; gap: var(--space-12); margin-top: var(--space-16); padding: var(--space-16); border-radius: 14px; background: var(--admin-sage-light); }
+.reward-add-box > button { justify-self: start; }

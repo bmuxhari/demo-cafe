@@ -1,0 +1,6 @@
+/* The From / To calendar box (DateRangePicker.tsx) and the one-date box (DateFilter.tsx) */
+.date-range { display: flex; align-items: flex-end; gap: var(--space-12); flex-wrap: wrap; margin: calc(-1 * var(--space-8)) 0 var(--card-gap); padding: var(--space-12) var(--space-16); border-radius: 16px; background: var(--admin-warm-white); border: 1px solid var(--admin-line); }
+.date-range-icon { width: 22px; height: 22px; align-self: center; color: var(--admin-green); }
+.date-range-field { display: grid; gap: var(--space-4); font-size: var(--text-small-size); color: var(--admin-text-muted); }
+.date-range-field input { min-width: 160px; }
+.date-range-problem { flex-basis: 100%; font-size: var(--text-small-size); color: var(--admin-red); }

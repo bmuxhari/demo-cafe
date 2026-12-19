@@ -1,0 +1,13 @@
+.toggle-switch { display: inline-flex; align-items: center; gap: var(--space-8); min-height: 36px; font-size: var(--text-body-size); font-weight: var(--weight-semibold); color: var(--admin-text-muted); }
+.toggle-switch:disabled { opacity: .55; cursor: not-allowed; }
+.toggle-switch-track {
+  position: relative; width: 44px; height: 26px; flex: none; border-radius: 99px;
+  background: #cfcabe; transition: background .2s;
+}
+.toggle-switch-knob {
+  position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%;
+  background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .2s;
+}
+.toggle-switch-on { color: var(--admin-green); }
+.toggle-switch-on .toggle-switch-track { background: var(--admin-green); }
+.toggle-switch-on .toggle-switch-knob { transform: translateX(18px); }

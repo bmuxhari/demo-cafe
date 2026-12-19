@@ -1,0 +1,28 @@
+.settings-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--card-gap); align-items: start; }
+.settings-side-column { display: grid; gap: var(--card-gap); }
+.settings-bottom-row { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+/* a plain box around each part, so a non-owner sees the values but can't change them */
+.settings-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.settings-tables-note { display: flex; align-items: center; gap: var(--space-8); font-size: var(--text-body-size); color: var(--admin-text-body); }
+.settings-tables-note svg { width: 20px; height: 20px; flex: none; color: var(--admin-green); }
+.settings-tables-note a { color: var(--admin-green); font-weight: var(--weight-semibold); }
+.settings-status-message { display: grid; justify-items: start; gap: var(--space-12); padding: var(--space-24); color: var(--admin-text-muted); }
+
+@media (max-width: 1100px) { .settings-form { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .settings-bottom-row > * { flex: 1; } }
+
+/* QR sticker text: the text box, and beside it how it prints (the same colours as the sticker) */
+.settings-full-row { grid-column: 1 / -1; }
+.sticker-note-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
+.sticker-note-input { min-height: 260px; font-size: var(--text-body-size); line-height: 1.5; resize: vertical; }
+.sticker-preview-label { margin-bottom: var(--space-8); font-size: var(--text-small-size); font-weight: var(--weight-semibold); color: var(--admin-text-muted); }
+.sticker-preview { display: grid; gap: var(--space-12); padding: var(--space-16); border-radius: 14px; background: #fbf6ec; border: 1px dashed #d6cdbb; color: #1b2a20; }
+.sticker-preview-block h4 { margin-bottom: var(--space-4); font-size: var(--text-small-size); font-weight: 800; color: #2f4a37; text-transform: uppercase; letter-spacing: .06em; }
+.sticker-preview-block p { font-size: var(--text-small-size); line-height: 1.45; font-weight: 600; }
+.sticker-preview-block p.sticker-preview-bullet { position: relative; padding-left: 14px; font-weight: 400; }
+.sticker-preview-bullet::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: #d8833a; }
+.sticker-preview-block:last-child { padding: var(--space-8) var(--space-12); border-radius: 10px; background: #fde9d4; }
+.sticker-preview-empty { padding: var(--space-16); border-radius: 14px; border: 1px dashed var(--admin-line); color: var(--admin-text-muted); font-size: var(--text-body-size); }
+.sticker-note-warning { margin-top: var(--space-12); padding: var(--space-8) var(--space-12); border-radius: 10px; background: var(--admin-orange-pale); color: #6b3c12; font-size: var(--text-small-size); }
+.sticker-note-reset { margin-top: var(--space-12); font-size: var(--text-small-size); font-weight: var(--weight-semibold); color: var(--admin-green); text-decoration: underline; }
+@media (max-width: 720px) { .sticker-note-row { grid-template-columns: 1fr; } }

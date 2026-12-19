@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Cafe menu: order from your table</title>
+  <link rel="icon" href="/images/logo-192.png" type="image/png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/images/logo.png" />
+  <meta name="theme-color" content="#3e5a44" />
+  <meta name="apple-mobile-web-app-title" content="Demo Cafe" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Log in, choose your table and order coffee and bakes from your phone at Demo Cafe." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="orders.css" />
+</head>
+<body class="intro-done">
+  <div class="page order">
+    <header class="header scrolled" id="header">
+      <a href="index.html#home" class="logo" aria-label="Demo Cafe home">
+        <img class="logo__img" src="images/logo-sm.webp" alt="" width="450" height="450" />
+        <span class="wordmark">Demo Cafe</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="index.html#about">About</a>
+        <a href="index.html#categories">Menu</a>
+        <a href="index.html#bakery">Bakery</a>
+        <a href="index.html#beans">Beans</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="header__end">
+        <a class="icon-btn" id="cartLink" href="orders.html#cart" data-act="cart" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 11.5h-15z"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg><span class="icon-btn__n" id="cartCount" hidden></span></a>
+        <a class="icon-btn" id="profileLink" href="orders.html#profile" data-act="profile" aria-label="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.6-4 3.4-6 7.2-6s6.600 2 7.200 6"/></svg><b aria-hidden="true"></b></a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+    <main class="wrap" id="app" tabindex="-1"></main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="orders.js"></script>
+</body>
+</html>

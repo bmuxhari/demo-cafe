@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo Cafe — Specialty Coffee</title>
+  <link rel="icon" href="/images/logo-192.png" type="image/png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/images/logo.png" />
+  <meta name="theme-color" content="#3e5a44" />
+  <meta name="apple-mobile-web-app-title" content="Demo Cafe" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Demo Cafe is a specialty coffee house: freshly roasted beans, morning bakes and a calm corner in the heart of the city." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="images/cup-rosetta.webp" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-running">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-7 10-10"/></symbol>
+      <symbol id="i-sprout" viewBox="0 0 32 32"><path d="M16 29V15"/><path d="M16 17c-1-6-5-9-11-9 0 6 4 10 11 9z"/><path d="M16 14c1-6 5-9 11-9 0 6-4 10-11 9z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></symbol>
+      <symbol id="i-cup" viewBox="0 0 32 32"><path d="M11 4c-1.5 2 1.5 3 0 5M16 3c-1.5 2 1.5 3 0 5M21 4c-1.5 2 1.5 3 0 5"/><path d="M6 13h18v6a8 8 0 0 1-8 8h-2a8 8 0 0 1-8-8z"/><path d="M24 15h2a3 3 0 0 1 0 6h-2.5"/><path d="M4 29h24"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 32 32"><path d="M16 29c-5.5 0-9-3.6-9-8.4 0-5.6 5-8 5-13.6 3.6 2 5.4 5 5.4 8.4 1.2-1 2-2.6 2-4.4 3 2.4 5.6 5.8 5.6 9.6 0 4.8-3.5 8.4-9 8.4z"/><path d="M16 29c-2.4 0-4-1.6-4-3.8 0-2.6 2.4-3.8 2.8-6.6 2.4 1.4 5.2 3.6 5.2 6.6 0 2.2-1.6 3.8-4 3.8z"/></symbol>
+      <symbol id="i-barista" viewBox="0 0 32 32"><path d="M10 9.5c0-4 2.7-6.5 6-6.5s6 2.5 6 6.5"/><path d="M9 9.5h14"/><circle cx="16" cy="13" r="4.2"/><path d="M6 29v-3.5c0-4 3-7 7-7h6c4 0 7 3 7 7V29"/><path d="M13 18.5 16 24l3-5.5M16 24v5"/></symbol>
+      <symbol id="i-bean" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="6" ry="9" transform="rotate(35 12 12)"/><path d="M8.5 5.5c4 3-1 8 7 13"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-hills" viewBox="0 0 40 32"><path d="M2 28 14 8l7 11 4-6 13 15z"/><path d="M11 13l3 2 3-2"/><path d="M27 18l-2-5"/><circle cx="31" cy="7" r="2.5"/></symbol>
+      <symbol id="i-roast" viewBox="0 0 40 32"><path d="M6 17h28a14 9 0 0 1-28 0z"/><path d="M4 17h32"/><path d="M14 12c-1.5-2 1.5-3 0-5M20 11c-1.5-2 1.5-3 0-5M26 12c-1.5-2 1.5-3 0-5"/><path d="M14 30h12"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 32 32"><path d="M9 6h14l2 4v18a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10z"/><path d="M7 10h18"/><path d="M12 3h8v3h-8z"/><ellipse cx="16" cy="19" rx="3" ry="4.5" transform="rotate(30 16 19)"/><path d="M14 16c2 1.5-1 4 3.5 6"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c3.5 4.4 6 7.7 6 11a6 6 0 0 1-12 0c0-3.3 2.5-6.6 6-11z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.5"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/><path d="M8 6l8 4"/></symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-1.5-3-5-4-5.5-1.8C6 8 9 8 12 8zM12 8c1.5-3 5-4 5.5-1.8C18 8 15 8 12 8z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.5 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.2 6.2l1.3-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4 3 11l6.5 2.5L18 7l-6.5 8v5l3.2-3.6L19 19z"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8"/></symbol>
+      <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.700 21.500v-8.200h2.800l.5-3.300h-3.300V7.900c0-1 .5-1.800 1.900-1.800H17V3.300a17 17 0 0 0-2.500-.2c-2.600 0-4.300 1.600-4.300 4.400V10H7.300v3.300h2.900v8.200z"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 24 24"><path d="M3.5 20.5l1.2-4.3a8.6 8.6 0 1 1 3.2 3.1z"/><path fill="currentColor" stroke="none" d="M9.700 7.300c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.3.300-.9.900-.9 2.200s.9 2.500 1.100 2.700c.1.200 1.800 2.900 4.500 3.900 2.200.9 2.700.7 3.200.6.500 0 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.5-.3l-1.800-.9c-.2-.1-.4-.1-.6.100l-.8 1c-.1.200-.3.200-.6.100-.2-.1-1.100-.4-2.100-1.300-.8-.7-1.300-1.500-1.400-1.800-.2-.2 0-.4.1-.5l.4-.5.300-.4v-.5z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= Opening ================= -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__half"><div class="intro__bg"></div><img class="intro__bean" src="images/cut-bean.webp" alt="" /></div>
+    <div class="intro__half"><div class="intro__bg"></div><img class="intro__bean" src="images/cut-bean.webp" alt="" /></div>
+    <div class="intro__brand"><img class="logo__img" src="images/logo-sm.webp" alt="" width="450" height="450" /></div>
+    <div class="intro__bar"><span id="introBar"></span></div>
+    <div class="intro__crumbs" id="introCrumbs"></div>
+  </div>
+
+  <div class="page">
+    <!-- ================= Header ================= -->
+    <header class="header" id="header">
+      <a href="#home" class="logo" aria-label="Demo Cafe home">
+        <img class="logo__img" src="images/logo-sm.webp" alt="" width="450" height="450" />
+        <span class="wordmark">Demo Cafe</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <span class="nav__ind" aria-hidden="true"></span>
+        <a href="#about">About</a>
+        <a href="#categories">Menu</a>
+        <a href="#bakery">Bakery</a>
+        <a href="#beans">Beans</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header__end">
+        <a class="icon-btn" id="cartLink" href="orders.html#cart" data-act="cart" aria-label="Cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 11.5h-15z"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg><span class="icon-btn__n" id="cartCount" hidden></span></a>
+        <a class="icon-btn" id="profileLink" href="orders.html#profile" data-act="profile" aria-label="Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c.6-4 3.4-6 7.2-6s6.600 2 7.200 6"/></svg><b aria-hidden="true"></b></a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+      </div>
+    </header>
+
+    <!-- ================= Hero ================= -->
+    <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__blob hero__blob--1"></span>
+        <span class="hero__blob hero__blob--2"></span>
+        <span class="hero__blob hero__blob--3"></span>
+        <svg class="hero__rings" viewBox="0 0 200 200"><circle cx="100" cy="100" r="80" /><circle class="thin" cx="100" cy="100" r="70" /></svg>
+        <svg class="hero__arc" viewBox="0 0 600 600"><circle cx="300" cy="300" r="290" /><circle class="inner" cx="300" cy="300" r="240" /></svg>
+      </div>
+      <div class="hero__copy">
+        <h1 class="hero__title">
+          <span class="ln"><span>Sip slow.</span></span>
+          <span class="ln"><span class="hl">Stay a while.</span></span>
+        </h1>
+        <p class="hero__lead">Small-batch beans roasted every morning and poured with care. The kind of cup worth slowing down for.</p>
+        <div class="hero__actions">
+          <a href="orders.html" class="btn btn--orange">Order now</a>
+        </div>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <div class="stage__panel">
+          <span class="stage__stripe stage__stripe--1"></span>
+          <span class="stage__stripe stage__stripe--2"></span>
+          <span class="stage__stripe stage__stripe--3"></span>
+          <span class="wordmark wordmark--line stage__word">Demo Cafe</span>
+        </div>
+        <span class="stage__ripple"></span>
+        <span class="stage__ripple stage__ripple--2"></span>
+        <img class="stage__cup" src="images/cup-rosetta.webp" alt="" />
+        <svg class="stage__leaf stage__leaf--1" viewBox="0 0 60 40"><path d="M2 30C14 6 40 0 58 8 46 30 22 40 2 30z" /><path class="v" d="M4 29C22 20 38 13 56 9" /></svg>
+        <svg class="stage__leaf stage__leaf--2" viewBox="0 0 60 40"><path d="M2 30C14 6 40 0 58 8 46 30 22 40 2 30z" /><path class="v" d="M4 29C22 20 38 13 56 9" /></svg>
+        <img class="stage__bean stage__bean--1" src="images/cut-bean.webp" alt="" />
+        <img class="stage__bean stage__bean--2" src="images/cut-bean.webp" alt="" />
+        <img class="stage__bean stage__bean--3" src="images/cut-bean.webp" alt="" />
+        <img class="stage__bean stage__bean--4" src="images/cut-bean.webp" alt="" />
+        <svg class="steam" viewBox="0 0 120 160"><path pathLength="200" d="M38 150c-14-22 14-34 0-60s14-36 0-62" /><path pathLength="200" d="M62 150c-14-22 14-34 0-60s14-36 0-62" /><path pathLength="200" d="M86 150c-14-22 14-34 0-60s14-36 0-62" /></svg>
+        <svg class="spark spark--1" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
+        <svg class="spark spark--2" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
+        <svg class="spark spark--3" viewBox="0 0 24 24"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
+      </div>
+    </section>
+
+    <!-- ================= Today's special: shown only on Monday and Wednesday, 11am to 4pm (script.js) ================= -->
+    <section class="drinks specials-home" id="specials" aria-labelledby="specialsTitle" hidden>
+      <div class="drinks__head">
+        <div>
+          <h2 id="specialsTitle">Today's special</h2>
+          <p id="specialsWhen"></p>
+        </div>
+        <a class="btn btn--cream" href="orders.html?cat=todays-special">Order now</a>
+      </div>
+      <div class="drinks__grid specials-home__grid" id="specialsGrid"></div>
+    </section>
+
+    <!-- ================= Values ================= -->
+    <section class="values" id="about">
+      <article data-reveal><span class="values__icon"><svg><use href="#i-sprout" /></svg></span><h3>Selected beans</h3><p>We work only with trusted farms and small specialty lots.</p></article>
+      <article data-reveal><span class="values__icon"><svg><use href="#i-flame" /></svg></span><h3>Freshly brewed</h3><p>Every cup is made to order, the moment you ask for it.</p></article>
+      <article data-reveal><span class="values__icon"><svg><use href="#i-barista" /></svg></span><h3>Skilled baristas</h3><p>Professionals who make every cup with heart.</p></article>
+      <article data-reveal><span class="values__icon"><svg><use href="#i-cup" /></svg></span><h3>A cosy space</h3><p>Light, calm and tasty — your place to recharge.</p></article>
+    </section>
+
+    <!-- ================= Popular drinks ================= -->
+    <section class="cats" id="categories" aria-labelledby="catsTitle">
+      <h2 id="catsTitle">Pick your craving</h2>
+      <div class="cats__grid" id="catsGrid"></div>
+    </section>
+
+    <section class="drinks" id="drinks">
+      <div class="drinks__head" data-reveal>
+        <div>
+          <h2>Popular drinks</h2>
+          <p>Everything is eggless, and our breads are baked in house.</p>
+        </div>
+        <a class="btn btn--cream" href="orders.html">View menu</a>
+      </div>
+      <div class="drinks__grid" id="drinksGrid" data-reveal></div>
+    </section>
+
+    <!-- ================= Recommended ================= -->
+    <section class="recs" id="bakery">
+      <h2 class="divider"><span>We recommend</span></h2>
+      <div class="recs__grid">
+        <article class="rec" data-reveal>
+          <img src="images/menu/mediterranean-croissant.jpg?v=2" alt="Filled croissant with salad and sauce" loading="lazy" />
+          <div class="rec__body"><h3>Mediterranean<br />croissant</h3><p>From our breakfast menu.</p><b>₹190</b></div>
+          <div class="buy rec__buy" data-buy="mediterranean-croissant"></div>
+        </article>
+        <article class="rec" data-reveal>
+          <img src="images/menu/strawberry-cheesecake.jpg?v=2" alt="Strawberry cheesecake" loading="lazy" />
+          <div class="rec__body"><h3>Strawberry<br />cheesecake</h3><p>Creamy and eggless.</p><b>₹225</b></div>
+          <div class="buy rec__buy" data-buy="strawberry-cheesecake"></div>
+        </article>
+        <article class="rec" data-reveal>
+          <img src="images/menu/double-chocolate-cookie-with-ice-cream.jpg?v=2" alt="Chocolate cookie topped with ice cream" loading="lazy" />
+          <div class="rec__body"><h3>Double chocolate<br />cookie</h3><p>Served with ice cream.</p><b>₹225</b></div>
+          <div class="buy rec__buy" data-buy="double-chocolate-cookie-with-ice-cream"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= Beans ================= -->
+    <section class="beans" id="beans" data-reveal>
+      <div class="beans__copy">
+        <h2>Coffee Beans<br />We're Proud Of</h2>
+        <p>We travel the world to source the finest beans, bringing exceptional flavour to every cup.</p>
+      </div>
+      <div class="beans__media">
+        <img class="beans__photo" src="images/p-flight.jpg" alt="Roasted coffee beans, fresh grounds and espresso portafilters on a wooden board" loading="lazy" />
+      </div>
+    </section>
+
+    <!-- ================= Reviews ================= -->
+    <section class="reviews" id="reviews">
+      <div class="reviews__head" data-reveal>
+        <h2>Loved by our guests</h2>
+        <p>A few kind words from the people who make Demo Cafe their morning ritual.</p>
+      </div>
+      <div class="marquee" data-reveal>
+        <div class="marquee__track" id="revTrack">
+          <figure class="review">
+            <div class="review__stars" aria-label="5 out of 5 stars"><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg></div>
+            <blockquote>The flat white here is the best I&#39;ve had in the city. Smooth, never bitter, and the latte art is always on point.</blockquote>
+            <figcaption><img src="images/a-1.jpg" alt="" loading="lazy" /><span><b>Ananya R.</b><small>Regular since 2023</small></span></figcaption>
+          </figure>
+          <figure class="review review--feature">
+            <svg class="review__quote" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 19 0l2 5c-7 2-10 6-10 13h9v18zm27 0V22c0-13 7-20 19-22l2 5c-7 2-10 6-10 13h9v18z" /></svg>
+            <div class="review__stars" aria-label="5 out of 5 stars"><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg></div>
+            <blockquote>My favourite corner to work from. Calm music, warm almond croissants and baristas who remember your order. It feels like home.</blockquote>
+            <figcaption><img src="images/a-4.jpg" alt="" loading="lazy" /><span><b>Rohan M.</b><small>Freelance designer</small></span></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review__stars" aria-label="5 out of 5 stars"><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg></div>
+            <blockquote>I took home a bag of the House Blend and now my mornings are sorted. Fresh, fragrant and so easy to brew.</blockquote>
+            <figcaption><img src="images/a-3.jpg" alt="" loading="lazy" /><span><b>Meera S.</b><small>Beans club member</small></span></figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review__stars" aria-label="5 out of 5 stars"><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg></div>
+            <blockquote>The iced matcha is perfectly balanced and the cold brew has real depth. My go-to stop on hot afternoons.</blockquote>
+            <figcaption><img src="images/a-2.jpg" alt="" loading="lazy" /><span><b>Karan V.</b><small>Comes in for cold brew</small></span></figcaption>
+          </figure>
+          <figure class="review review--feature">
+            <svg class="review__quote" viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V22C0 9 7 2 19 0l2 5c-7 2-10 6-10 13h9v18zm27 0V22c0-13 7-20 19-22l2 5c-7 2-10 6-10 13h9v18z" /></svg>
+            <div class="review__stars" aria-label="5 out of 5 stars"><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg><svg><use href="#i-star" /></svg></div>
+            <blockquote>Weekend brunch with friends is always a treat here. The cheesecake is unreal and the staff are so warm.</blockquote>
+            <figcaption><img src="images/a-5.jpg" alt="" loading="lazy" /><span><b>Priya D.</b><small>Weekend brunch regular</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Newsletter CTA ================= -->
+    <section class="club" id="club" data-reveal>
+      <span class="club__icon" aria-hidden="true"><svg><use href="#i-gift" /></svg></span>
+      <div class="club__copy">
+        <h2>Join the Demo Cafe Club!</h2>
+        <p>Get exclusive offers, early access to seasonal drinks &amp; a free drink on your birthday.</p>
+      </div>
+      <form class="sub" id="subForm" novalidate>
+        <label class="sr-only" for="subEmail">Email address</label>
+        <input id="subEmail" type="email" placeholder="Enter your email" autocomplete="email" required />
+        <button class="btn btn--green" type="submit">Subscribe</button>
+      </form>
+      <div class="club__art" aria-hidden="true">
+        <svg class="club__plant" viewBox="0 0 120 160"><path d="M60 158C58 110 66 60 92 6" /><path d="M61 128c-22-2-36-14-40-34 22 0 36 12 40 34z" /><path d="M62 104c18-8 34-6 46 6-16 10-32 8-46-6z" /><path d="M66 78c-20-6-30-22-28-42 20 6 30 20 28 42z" /><path d="M72 56c14-12 30-14 44-6-12 14-28 14-44 6z" /></svg>
+        <img class="club__cup" src="images/cut-cup.webp" alt="" />
+        <img class="club__bean club__bean--1" src="images/cut-bean.webp" alt="" />
+        <img class="club__bean club__bean--2" src="images/cut-bean.webp" alt="" />
+        <img class="club__bean club__bean--3" src="images/cut-bean.webp" alt="" />
+      </div>
+    </section>
+
+    <!-- ================= Location ================= -->
+    <section class="place" id="location" data-reveal>
+      <div class="mockup">
+        <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="leafA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fae63"/><stop offset=".55" stop-color="#4f8443"/><stop offset="1" stop-color="#33612f"/></linearGradient><linearGradient id="leafB" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#94bd74"/><stop offset=".6" stop-color="#5f9450"/><stop offset="1" stop-color="#3f6f37"/></linearGradient></defs></svg>
+        <span class="mockup__blob" aria-hidden="true"></span>
+        <svg class="mockup__leaf leaf--1" viewBox="0 0 60 120" aria-hidden="true"><path fill="url(#leafA)" d="M30 118C26 80 6 64 8 34 10 14 22 4 30 2c8 2 20 12 22 32 2 30-18 46-22 84z"/><path class="vein" d="M30 116C30 80 30 40 30 8M30 30l-11-9M30 30l11-9M30 50l-14-10M30 50l14-10M30 70l-13-9M30 70l13-9M30 88l-9-6M30 88l9-6"/></svg><svg class="mockup__leaf leaf--2" viewBox="0 0 60 120" aria-hidden="true"><path fill="url(#leafB)" d="M30 118C26 80 6 64 8 34 10 14 22 4 30 2c8 2 20 12 22 32 2 30-18 46-22 84z"/><path class="vein" d="M30 116C30 80 30 40 30 8M30 30l-11-9M30 30l11-9M30 50l-14-10M30 50l14-10M30 70l-13-9M30 70l13-9M30 88l-9-6M30 88l9-6"/></svg><svg class="mockup__leaf leaf--3" viewBox="0 0 60 120" aria-hidden="true"><path fill="url(#leafA)" d="M30 118C26 80 6 64 8 34 10 14 22 4 30 2c8 2 20 12 22 32 2 30-18 46-22 84z"/><path class="vein" d="M30 116C30 80 30 40 30 8M30 30l-11-9M30 30l11-9M30 50l-14-10M30 50l14-10M30 70l-13-9M30 70l13-9M30 88l-9-6M30 88l9-6"/></svg><svg class="mockup__leaf leaf--4" viewBox="0 0 60 120" aria-hidden="true"><path fill="url(#leafB)" d="M30 118C26 80 6 64 8 34 10 14 22 4 30 2c8 2 20 12 22 32 2 30-18 46-22 84z"/><path class="vein" d="M30 116C30 80 30 40 30 8M30 30l-11-9M30 30l11-9M30 50l-14-10M30 50l14-10M30 70l-13-9M30 70l13-9M30 88l-9-6M30 88l9-6"/></svg>
+        <img class="mockup__bean bean--1" src="images/cut-bean.webp" alt="" /><img class="mockup__bean bean--2" src="images/cut-bean.webp" alt="" /><img class="mockup__bean bean--3" src="images/cut-bean.webp" alt="" />
+        <div class="mockup__phone">
+          <div class="mockup__screen">
+            <div class="mockup__status" aria-hidden="true"><b>9:41</b><i class="mockup__island"></i><span><svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg class="batt" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="2"/><path d="M24 4v4a2 2 0 0 0 0-4z" opacity=".45"/></svg></span></div>
+            <iframe class="mockup__map" title="Map showing the café in MG Road, Bengaluru" src="https://www.google.com/maps?q=MG+Road,+Bengaluru&ll=12.9756,77.6066&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <i class="mockup__home" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+      <div class="place__copy">
+        <h2>Find us in<span class="place__flair">MG Road</span></h2>
+        <p data-cafe-address>123 Demo Street, MG Road, Bengaluru 560001</p>
+        <a class="place__tel" href="tel:+919000000000" data-cafe-phone>+91 90000 00000</a>
+        <div class="place__btns">
+          <a href="https://maps.google.com/?q=MG+Road,+Bengaluru" target="_blank" rel="noopener" data-cafe-maps><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Get directions</a>
+          <a href="tel:+919000000000" data-cafe-call><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h3.5l1.8 4.4-2.2 1.4a11 11 0 0 0 5.6 5.6l1.4-2.2 4.4 1.8V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 6.1 1.5 1.5 0 0 1 5 4.5z"/></svg>Call us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Footer ================= -->
+    <footer class="footer" id="contact">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="#home" class="logo" aria-label="Demo Cafe home">
+            <img class="logo__img" src="images/logo-sm.webp" alt="" width="450" height="450" />
+            <span class="wordmark">Demo Cafe</span>
+          </a>
+          <p>Fresh coffee, eggless bakes and a calm corner in MG Road, Bengaluru.</p>
+        </div>
+        <div class="footer__quick">
+          <!-- Facebook and Instagram: put the café's own page links here -->
+          <a href="#" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-fb" /></svg></a>
+          <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta" /></svg></a>
+          <a href="https://wa.me/919000000000" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg></a>
+        </div>
+      </div>
+      <div class="footer__main">
+        <nav class="footer__col" aria-label="Menu">
+          <h4>Menu</h4>
+          <a href="orders.html">Full menu</a>
+          <a href="#drinks">Popular drinks</a>
+          <a href="#bakery">Bakery</a>
+          <a href="#beans">Beans to take home</a>
+        </nav>
+        <nav class="footer__col" aria-label="Company">
+          <h4>Company</h4>
+          <a href="#reviews">Reviews</a>
+          <a href="privacy.html">Privacy policy</a>
+          <a href="terms.html">Terms and conditions</a>
+        </nav>
+        <nav class="footer__col" aria-label="Your visit">
+          <h4>Your visit</h4>
+          <a href="orders.html#cart">Cart</a>
+          <a href="orders.html#profile">Profile</a>
+          <a href="#location">Find us</a>
+        </nav>
+        <div class="footer__touch">
+          <h4>Get in touch</h4>
+          <a class="footer__card" href="tel:+919000000000" data-cafe-call><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg></i><span>Call us<b data-cafe-phone>+91 90000 00000</b></span></a>
+          <a class="footer__card" href="https://maps.google.com/?q=MG+Road,+Bengaluru" target="_blank" rel="noopener" data-cafe-maps><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg></i><span>Our café<b data-cafe-address>123 Demo Street, MG Road, Bengaluru 560001</b></span></a>
+        </div>
+      </div>
+      <p class="footer__end">© 2026 Demo Cafe. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

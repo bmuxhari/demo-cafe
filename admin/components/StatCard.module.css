@@ -1,0 +1,34 @@
+.stat-card-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--card-gap); margin-bottom: var(--card-gap); }
+
+.stat-card {
+  display: flex; flex-direction: column;
+  padding: var(--card-padding);
+  border-radius: var(--admin-radius-card);
+  background: var(--admin-cream-card);
+  border: 1px solid var(--admin-line);
+}
+.stat-card-highlighted { border-color: #f0b68c; background: #fdf1e4; }
+
+.stat-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-12); }
+.stat-card-label { font-family: var(--font-body); font-size: var(--text-card-label-size); font-weight: var(--weight-regular); letter-spacing: 0; color: var(--admin-text-body); }
+.stat-card-icon-box {
+  width: 44px; height: 44px; flex: none; border-radius: 12px;
+  display: grid; place-items: center;
+  background: var(--admin-orange-pale); color: var(--admin-orange-dark);
+}
+.stat-card-icon-box svg { width: 20px; height: 20px; }
+.stat-card-value {
+  margin-top: var(--space-4);
+  font-family: var(--font-heading); font-size: var(--text-card-number-size); font-weight: var(--weight-bold); line-height: 1.15;
+  color: var(--admin-text-dark); font-variant-numeric: tabular-nums;
+}
+.stat-card-note { margin-top: var(--space-4); font-size: var(--text-body-size); color: var(--admin-text-muted); }
+
+@media (max-width: 1100px) { .stat-card-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .stat-card { padding: var(--space-16); }
+  .stat-card-top { gap: var(--space-8); }
+  .stat-card-value { font-size: var(--text-card-number-size-phone); }
+  .stat-card-icon-box { width: 38px; height: 38px; border-radius: 10px; }
+  .stat-card-icon-box svg { width: 18px; height: 18px; }
+}

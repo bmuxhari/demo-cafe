@@ -1,0 +1,21 @@
+.admin-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-8);
+  height: 46px; padding: 0 var(--space-20); border-radius: 99px; flex: none;
+  font-weight: var(--weight-bold); font-size: var(--text-body-size); white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background .2s, border-color .2s, color .2s, transform .2s;
+}
+.admin-button svg { width: 18px; height: 18px; flex: none; }
+.admin-button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+.admin-button-primary { background: var(--admin-green); color: #fff; }
+.admin-button-primary:hover:not(:disabled) { background: var(--admin-green-dark); transform: translateY(-1px); }
+
+.admin-button-secondary { background: var(--admin-warm-white); border-color: var(--admin-line); color: var(--admin-text-dark); }
+.admin-button-secondary:hover:not(:disabled) { background: var(--admin-sage-light); }
+
+.admin-button-danger { background: var(--admin-red); color: #fff; }
+.admin-button-danger:hover:not(:disabled) { background: #8f2714; }
+
+.admin-button-small { height: 38px; padding: 0 var(--space-16); font-size: var(--text-body-size); }
+.admin-button-small svg { width: 16px; height: 16px; }

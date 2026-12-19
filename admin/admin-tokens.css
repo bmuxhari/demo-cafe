@@ -1,0 +1,55 @@
+/* Demo Cafe admin: the ONLY values allowed for fonts, text sizes, spacing and colours.
+   Every admin CSS file uses these variables. Need a new size? Add it here first, never inline. */
+:root {
+  /* Fonts */
+  --font-heading: "Ubuntu", "Poppins", system-ui, sans-serif; /* headings and big numbers (Poppins draws the ₹ sign, Ubuntu has none) */
+  --font-body: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif; /* everything else: body, labels, buttons */
+
+  /* Font weights */
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* Type scale: size (and the weight each style uses) */
+  --text-page-title-size: 28px;      /* weight bold */
+  --text-page-subtitle-size: 15px;   /* weight regular, muted colour */
+  --text-card-number-size: 32px;     /* weight bold */
+  --text-card-number-size-phone: 24px; /* phone only: two stat cards side by side cannot fit 32px money values */
+  --text-card-label-size: 14px;      /* weight regular */
+  --text-section-title-size: 18px;   /* weight bold */
+  --text-body-size: 14px;            /* weight regular */
+  --text-small-size: 12px;           /* weight regular, muted colour */
+
+  /* Spacing scale */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Spacing rules */
+  --card-padding: var(--space-20);
+  --card-gap: var(--space-16);
+  --page-padding: var(--space-24);
+  --title-to-content: var(--space-24);
+
+  /* Colours (the customer site's own, unchanged) */
+  --admin-green: #3e5a44;
+  --admin-green-dark: #2f4734;
+  --admin-sage-light: #dbe4d5;
+  --admin-cream-page: #f7f0e2;
+  --admin-cream-card: #fbf6ec;
+  --admin-warm-white: #fffdf8;
+  --admin-cream-on-green: #f4efe2;
+  --admin-orange: #e2763a;
+  --admin-orange-dark: #b54a17;
+  --admin-orange-pale: #fbe6cf;
+  --admin-red: #b3331b;
+  --admin-text-dark: #23261f;
+  --admin-text-body: #4c4f47;
+  --admin-text-muted: #686c61;
+  --admin-line: rgba(62, 90, 68, .16);
+  --admin-chart-green: #2f7a4a; /* chart bars: brand green made a little richer, checked for colour-blind contrast */
+}

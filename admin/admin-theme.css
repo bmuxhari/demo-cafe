@@ -1,0 +1,32 @@
+/* Demo Cafe admin: base page rules. Fonts, sizes, spacing and colours live in admin-tokens.css. */
+:root {
+  --admin-radius-card: 20px;
+  --admin-radius-control: 12px;
+  --admin-sidebar-width: 264px;
+  --admin-sidebar-slim-width: 78px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body-size);
+  line-height: 1.5;
+  color: var(--admin-text-body);
+  background: var(--admin-cream-page);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--admin-text-dark); line-height: 1.2; font-weight: var(--weight-bold); letter-spacing: 0; }
+:focus-visible { outline: 3px solid var(--admin-orange); outline-offset: 2px; }
+
+.admin-visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
